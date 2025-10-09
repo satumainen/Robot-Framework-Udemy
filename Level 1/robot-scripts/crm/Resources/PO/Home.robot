@@ -3,7 +3,7 @@ Library            SeleniumLibrary
 
 *** Variables ***
 ${START_URL}                       https://automationplayground.com/crm/
-${HOME_HEADER_LABEL}               Customers Are Priority One
+${HOME_HEADER_LABEL}               Welcome To Our Studio!
 
 *** Keywords ***
 Navigate To

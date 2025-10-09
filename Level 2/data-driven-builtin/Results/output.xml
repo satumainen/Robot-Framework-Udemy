@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.5 on darwin)" generated="2025-10-06T13:05:57.099857" rpa="false" schemaversion="5">
+<suite id="s1" name="Cars" source="/Users/satulaukkanen/Documents/Kod/Robot Framework Practice/Robot Framework Udemy/Level 2/data-driven-builtin/tests/Cars.robot">
+<test id="s1-t1" name="Invalid login scenarios should display correct error messages" line="14">
+<kw name="Begin Web Test" owner="Common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-06T13:05:57.166624" level="INFO">Opening browser 'chrome' to base url 'about:blank'.</msg>
+<arg>about:blank</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-06T13:05:57.166535" elapsed="1.283375"/>
+</kw>
+<status status="PASS" start="2025-10-06T13:05:57.166269" elapsed="1.283845"/>
+</kw>
+<kw name="Test Multiple Login Scenarios" owner="CarsApp">
+<kw name="Navigate to Sign In Page" owner="CarsApp">
+<kw name="Navigate To" owner="SignIn">
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2025-10-06T13:05:58.451747" level="INFO">${SignInUrl} = https://www.cars.com//profile/secure/login</msg>
+<var>${SignInUrl}</var>
+<arg>SEPARATOR=/</arg>
+<arg>${BASE_URL.${ENVIRONMENT}}</arg>
+<arg>${LOGIN_URL}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2025-10-06T13:05:58.451027" elapsed="0.000786"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-10-06T13:05:58.451972" level="INFO">Opening url 'https://www.cars.com//profile/secure/login'</msg>
+<arg>${SignInUrl}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-10-06T13:05:58.451905" elapsed="1.957318"/>
+</kw>
+<status status="PASS" start="2025-10-06T13:05:58.450876" elapsed="1.958457"/>
+</kw>
+<status status="PASS" start="2025-10-06T13:05:58.450665" elapsed="1.958714"/>
+</kw>
+<kw name="Attempt Login" owner="CarsApp">
+<kw name="Enter Credentials" owner="SignIn">
+<kw name="Run Keyword Unless" owner="BuiltIn">
+<msg time="2025-10-06T13:06:00.410032" level="WARN">Keyword 'BuiltIn.Run Keyword Unless' is deprecated. </msg>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-06T13:06:00.411131" level="INFO">Typing text 'someone@notregistered.com' into text field 'xpath=//cui-input[@options='email']/div/input'.</msg>
+<msg time="2025-10-06T13:06:00.615373" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-10-06T13:06:00.615472" level="FAIL">Element with locator 'xpath=//cui-input[@options='email']/div/input' not found.</msg>
+<arg>${SIGN_IN_EMAIL}</arg>
+<arg>${Credentials.Email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="FAIL" start="2025-10-06T13:06:00.410600" elapsed="0.207264">Element with locator 'xpath=//cui-input[@options='email']/div/input' not found.</status>
+</kw>
+<arg>'${Credentials.Email}' == '#BLANK'</arg>
+<arg>Input Text</arg>
+<arg>${SIGN_IN_EMAIL}</arg>
+<arg>${Credentials.Email}</arg>
+<doc>*DEPRECATED since RF 5.0. Use Native IF/ELSE or `Run Keyword If` instead.*</doc>
+<status status="FAIL" start="2025-10-06T13:06:00.410004" elapsed="0.207908">Element with locator 'xpath=//cui-input[@options='email']/div/input' not found.</status>
+</kw>
+<kw name="Run Keyword Unless" owner="BuiltIn">
+<msg time="2025-10-06T13:06:00.618000" level="WARN">Keyword 'BuiltIn.Run Keyword Unless' is deprecated. </msg>
+<arg>'${Credentials.Password}' == '#BLANK'</arg>
+<arg>Input Text</arg>
+<arg>${SIGN_IN_PASSWORD}</arg>
+<arg>${Credentials.Password}</arg>
+<doc>*DEPRECATED since RF 5.0. Use Native IF/ELSE or `Run Keyword If` instead.*</doc>
+<status status="NOT RUN" start="2025-10-06T13:06:00.617984" elapsed="0.000063"/>
+</kw>
+<arg>${Credentials}</arg>
+<status status="FAIL" start="2025-10-06T13:06:00.409810" elapsed="0.208293">Element with locator 'xpath=//cui-input[@options='email']/div/input' not found.</status>
+</kw>
+<kw name="Click Submit" owner="SignIn">
+<status status="NOT RUN" start="2025-10-06T13:06:00.618173" elapsed="0.000017"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-10-06T13:06:00.618227" elapsed="0.000010"/>
+</kw>
+<arg>${Credentials}</arg>
+<status status="FAIL" start="2025-10-06T13:06:00.409525" elapsed="0.208744">Element with locator 'xpath=//cui-input[@options='email']/div/input' not found.</status>
+</kw>
+<kw name="Verify Login Page Error Message" owner="CarsApp">
+<arg>${Credentials.ExpectedErrorMessage}</arg>
+<status status="NOT RUN" start="2025-10-06T13:06:00.618315" elapsed="0.000009"/>
+</kw>
+<arg>${UNREGISTERED_USER}</arg>
+<status status="FAIL" start="2025-10-06T13:05:58.450460" elapsed="2.167887">Element with locator 'xpath=//cui-input[@options='email']/div/input' not found.</status>
+</kw>
+<kw name="Test Multiple Login Scenarios" owner="CarsApp">
+<kw name="Navigate to Sign In Page" owner="CarsApp">
+<kw name="Navigate To" owner="SignIn">
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2025-10-06T13:06:00.618878" level="INFO">${SignInUrl} = https://www.cars.com//profile/secure/login</msg>
+<var>${SignInUrl}</var>
+<arg>SEPARATOR=/</arg>
+<arg>${BASE_URL.${ENVIRONMENT}}</arg>
+<arg>${LOGIN_URL}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2025-10-06T13:06:00.618652" elapsed="0.000237"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-10-06T13:06:00.618972" level="INFO">Opening url 'https://www.cars.com//profile/secure/login'</msg>
+<arg>${SignInUrl}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-10-06T13:06:00.618930" elapsed="0.290303"/>
+</kw>
+<status status="PASS" start="2025-10-06T13:06:00.618596" elapsed="0.290695"/>
+</kw>
+<status status="PASS" start="2025-10-06T13:06:00.618529" elapsed="0.290783"/>
+</kw>
+<kw name="Attempt Login" owner="CarsApp">
+<kw name="Enter Credentials" owner="SignIn">
+<kw name="Run Keyword Unless" owner="BuiltIn">
+<msg time="2025-10-06T13:06:00.909615" level="WARN">Keyword 'BuiltIn.Run Keyword Unless' is deprecated. </msg>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-06T13:06:00.910083" level="INFO">Typing text 'someone@registereduser.com' into text field 'xpath=//cui-input[@options='email']/div/input'.</msg>
+<msg time="2025-10-06T13:06:01.094565" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-2.png"&gt;&lt;img src="selenium-screenshot-2.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-10-06T13:06:01.094657" level="FAIL">Element with locator 'xpath=//cui-input[@options='email']/div/input' not found.</msg>
+<arg>${SIGN_IN_EMAIL}</arg>
+<arg>${Credentials.Email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="FAIL" start="2025-10-06T13:06:00.909892" elapsed="0.185155">Element with locator 'xpath=//cui-input[@options='email']/div/input' not found.</status>
+</kw>
+<arg>'${Credentials.Email}' == '#BLANK'</arg>
+<arg>Input Text</arg>
+<arg>${SIGN_IN_EMAIL}</arg>
+<arg>${Credentials.Email}</arg>
+<doc>*DEPRECATED since RF 5.0. Use Native IF/ELSE or `Run Keyword If` instead.*</doc>
+<status status="FAIL" start="2025-10-06T13:06:00.909602" elapsed="0.185484">Element with locator 'xpath=//cui-input[@options='email']/div/input' not found.</status>
+</kw>
+<kw name="Run Keyword Unless" owner="BuiltIn">
+<msg time="2025-10-06T13:06:01.095165" level="WARN">Keyword 'BuiltIn.Run Keyword Unless' is deprecated. </msg>
+<arg>'${Credentials.Password}' == '#BLANK'</arg>
+<arg>Input Text</arg>
+<arg>${SIGN_IN_PASSWORD}</arg>
+<arg>${Credentials.Password}</arg>
+<doc>*DEPRECATED since RF 5.0. Use Native IF/ELSE or `Run Keyword If` instead.*</doc>
+<status status="NOT RUN" start="2025-10-06T13:06:01.095151" elapsed="0.000056"/>
+</kw>
+<arg>${Credentials}</arg>
+<status status="FAIL" start="2025-10-06T13:06:00.909516" elapsed="0.185737">Element with locator 'xpath=//cui-input[@options='email']/div/input' not found.</status>
+</kw>
+<kw name="Click Submit" owner="SignIn">
+<status status="NOT RUN" start="2025-10-06T13:06:01.095356" elapsed="0.000015"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-10-06T13:06:01.095406" elapsed="0.000010"/>
+</kw>
+<arg>${Credentials}</arg>
+<status status="FAIL" start="2025-10-06T13:06:00.909387" elapsed="0.186059">Element with locator 'xpath=//cui-input[@options='email']/div/input' not found.</status>
+</kw>
+<kw name="Verify Login Page Error Message" owner="CarsApp">
+<arg>${Credentials.ExpectedErrorMessage}</arg>
+<status status="NOT RUN" start="2025-10-06T13:06:01.095495" elapsed="0.000009"/>
+</kw>
+<arg>${INVALID_PASSWORD_USER}</arg>
+<status status="FAIL" start="2025-10-06T13:06:00.618413" elapsed="0.477115">Element with locator 'xpath=//cui-input[@options='email']/div/input' not found.</status>
+</kw>
+<kw name="Test Multiple Login Scenarios" owner="CarsApp">
+<kw name="Navigate to Sign In Page" owner="CarsApp">
+<kw name="Navigate To" owner="SignIn">
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2025-10-06T13:06:01.096034" level="INFO">${SignInUrl} = https://www.cars.com//profile/secure/login</msg>
+<var>${SignInUrl}</var>
+<arg>SEPARATOR=/</arg>
+<arg>${BASE_URL.${ENVIRONMENT}}</arg>
+<arg>${LOGIN_URL}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2025-10-06T13:06:01.095819" elapsed="0.000225"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-10-06T13:06:01.096127" level="INFO">Opening url 'https://www.cars.com//profile/secure/login'</msg>
+<arg>${SignInUrl}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-10-06T13:06:01.096082" elapsed="0.283615"/>
+</kw>
+<status status="PASS" start="2025-10-06T13:06:01.095767" elapsed="0.283988"/>
+</kw>
+<status status="PASS" start="2025-10-06T13:06:01.095702" elapsed="0.284076"/>
+</kw>
+<kw name="Attempt Login" owner="CarsApp">
+<kw name="Enter Credentials" owner="SignIn">
+<kw name="Run Keyword Unless" owner="BuiltIn">
+<msg time="2025-10-06T13:06:01.380100" level="WARN">Keyword 'BuiltIn.Run Keyword Unless' is deprecated. </msg>
+<arg>'${Credentials.Email}' == '#BLANK'</arg>
+<arg>Input Text</arg>
+<arg>${SIGN_IN_EMAIL}</arg>
+<arg>${Credentials.Email}</arg>
+<doc>*DEPRECATED since RF 5.0. Use Native IF/ELSE or `Run Keyword If` instead.*</doc>
+<status status="PASS" start="2025-10-06T13:06:01.380087" elapsed="0.000261"/>
+</kw>
+<kw name="Run Keyword Unless" owner="BuiltIn">
+<msg time="2025-10-06T13:06:01.380404" level="WARN">Keyword 'BuiltIn.Run Keyword Unless' is deprecated. </msg>
+<arg>'${Credentials.Password}' == '#BLANK'</arg>
+<arg>Input Text</arg>
+<arg>${SIGN_IN_PASSWORD}</arg>
+<arg>${Credentials.Password}</arg>
+<doc>*DEPRECATED since RF 5.0. Use Native IF/ELSE or `Run Keyword If` instead.*</doc>
+<status status="PASS" start="2025-10-06T13:06:01.380393" elapsed="0.000190"/>
+</kw>
+<arg>${Credentials}</arg>
+<status status="PASS" start="2025-10-06T13:06:01.379997" elapsed="0.000613"/>
+</kw>
+<kw name="Click Submit" owner="SignIn">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-10-06T13:06:01.381085" level="INFO">Clicking button 'xpath=//button[@name='&amp;lid=Log In']'.</msg>
+<msg time="2025-10-06T13:06:01.587100" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-3.png"&gt;&lt;img src="selenium-screenshot-3.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-10-06T13:06:01.587172" level="FAIL">Button with locator 'xpath=//button[@name='&amp;lid=Log In']' not found.</msg>
+<arg>${LOGIN_SUBMIT_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="FAIL" start="2025-10-06T13:06:01.381002" elapsed="0.206791">Button with locator 'xpath=//button[@name='&amp;lid=Log In']' not found.</status>
+</kw>
+<status status="FAIL" start="2025-10-06T13:06:01.380657" elapsed="0.207201">Button with locator 'xpath=//button[@name='&amp;lid=Log In']' not found.</status>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-10-06T13:06:01.587921" elapsed="0.000018"/>
+</kw>
+<arg>${Credentials}</arg>
+<status status="FAIL" start="2025-10-06T13:06:01.379858" elapsed="0.208117">Button with locator 'xpath=//button[@name='&amp;lid=Log In']' not found.</status>
+</kw>
+<kw name="Verify Login Page Error Message" owner="CarsApp">
+<arg>${Credentials.ExpectedErrorMessage}</arg>
+<status status="NOT RUN" start="2025-10-06T13:06:01.588040" elapsed="0.000017"/>
+</kw>
+<arg>${BLANK_CREDENTIALS_USER}</arg>
+<status status="FAIL" start="2025-10-06T13:06:01.095591" elapsed="0.492495">Button with locator 'xpath=//button[@name='&amp;lid=Log In']' not found.</status>
+</kw>
+<kw name="End Web Test" owner="Common" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2025-10-06T13:06:01.588330" elapsed="0.079817"/>
+</kw>
+<status status="PASS" start="2025-10-06T13:06:01.588238" elapsed="0.080014"/>
+</kw>
+<status status="FAIL" start="2025-10-06T13:05:57.166010" elapsed="4.502328">Several failures occurred:
+
+1) Element with locator 'xpath=//cui-input[@options='email']/div/input' not found.
+
+2) Element with locator 'xpath=//cui-input[@options='email']/div/input' not found.
+
+3) Button with locator 'xpath=//button[@name='&amp;lid=Log In']' not found.</status>
+</test>
+<test id="s1-t2" name="My Test" line="20">
+<kw name="Begin Web Test" owner="Common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-06T13:06:01.668981" level="INFO">Opening browser 'chrome' to base url 'about:blank'.</msg>
+<arg>about:blank</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-06T13:06:01.668869" elapsed="0.561348"/>
+</kw>
+<status status="PASS" start="2025-10-06T13:06:01.668710" elapsed="0.561647"/>
+</kw>
+<kw name="My Test Template">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-06T13:06:02.230903" level="INFO">One</msg>
+<arg>${ValueOne}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-06T13:06:02.230829" elapsed="0.000097"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-06T13:06:02.231012" level="INFO">Two</msg>
+<arg>${ValueTwo}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-06T13:06:02.230968" elapsed="0.000057"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-06T13:06:02.231094" level="INFO">Three</msg>
+<arg>${ValueThree}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-06T13:06:02.231059" elapsed="0.000048"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-06T13:06:02.231172" level="INFO">Four</msg>
+<arg>${ValueFour}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-06T13:06:02.231138" elapsed="0.000048"/>
+</kw>
+<arg>One</arg>
+<arg>Two</arg>
+<arg>Three</arg>
+<arg>Four</arg>
+<status status="PASS" start="2025-10-06T13:06:02.230601" elapsed="0.000605"/>
+</kw>
+<kw name="My Test Template">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-06T13:06:02.231401" level="INFO">Five</msg>
+<arg>${ValueOne}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-06T13:06:02.231367" elapsed="0.000049"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-06T13:06:02.231484" level="INFO">Six</msg>
+<arg>${ValueTwo}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-06T13:06:02.231449" elapsed="0.000048"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-06T13:06:02.231562" level="INFO">Seven</msg>
+<arg>${ValueThree}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-06T13:06:02.231526" elapsed="0.000049"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-06T13:06:02.231696" level="INFO">Eight</msg>
+<arg>${ValueFour}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-06T13:06:02.231661" elapsed="0.000049"/>
+</kw>
+<arg>Five</arg>
+<arg>Six</arg>
+<arg>Seven</arg>
+<arg>Eight</arg>
+<status status="PASS" start="2025-10-06T13:06:02.231274" elapsed="0.000457"/>
+</kw>
+<kw name="End Web Test" owner="Common" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2025-10-06T13:06:02.232005" elapsed="0.063307"/>
+</kw>
+<status status="PASS" start="2025-10-06T13:06:02.231868" elapsed="0.063523"/>
+</kw>
+<doc>This calls my test template with these inputs in the keywords section in this file</doc>
+<status status="PASS" start="2025-10-06T13:06:01.668506" elapsed="0.626942"/>
+</test>
+<doc>Demonstrate a need for data-driven testing</doc>
+<status status="FAIL" start="2025-10-06T13:05:57.100267" elapsed="5.195490"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Cars" id="s1" pass="1" fail="1" skip="0">Cars</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-10-06T13:06:00.410032" level="WARN">Keyword 'BuiltIn.Run Keyword Unless' is deprecated. </msg>
+<msg time="2025-10-06T13:06:00.618000" level="WARN">Keyword 'BuiltIn.Run Keyword Unless' is deprecated. </msg>
+<msg time="2025-10-06T13:06:00.909615" level="WARN">Keyword 'BuiltIn.Run Keyword Unless' is deprecated. </msg>
+<msg time="2025-10-06T13:06:01.095165" level="WARN">Keyword 'BuiltIn.Run Keyword Unless' is deprecated. </msg>
+<msg time="2025-10-06T13:06:01.380100" level="WARN">Keyword 'BuiltIn.Run Keyword Unless' is deprecated. </msg>
+<msg time="2025-10-06T13:06:01.380404" level="WARN">Keyword 'BuiltIn.Run Keyword Unless' is deprecated. </msg>
+</errors>
+</robot>

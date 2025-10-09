@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation        This is a course project.
-Resource             ../Resources/Common.robot
+Resource            ../Resources/Common.robot
 Resource             ../Resources/CrmApp.robot
 Test Setup           Begin Web Test
 Test Teardown        End Web Test

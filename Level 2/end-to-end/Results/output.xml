@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.5 on darwin)" generated="2025-10-07T10:30:57.955001" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/satulaukkanen/Documents/Kod/Robot Framework Practice/Robot Framework Udemy/Level 2/end-to-end/tests">
+<suite id="s1-s1" name="BackOffice" source="/Users/satulaukkanen/Documents/Kod/Robot Framework Practice/Robot Framework Udemy/Level 2/end-to-end/tests/BackOffice">
+<suite id="s1-s1-s1" name="Back Office" source="/Users/satulaukkanen/Documents/Kod/Robot Framework Practice/Robot Framework Udemy/Level 2/end-to-end/tests/BackOffice/Back_Office.robot">
+<test id="s1-s1-s1-t1" name="User Should Be Able To Access &quot;Landing Page&quot;" line="13">
+<kw name="Begin Web Test" owner="CommonWeb" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-07T10:30:58.030281" level="INFO">Opening browser 'chrome' to base url 'None'.</msg>
+<arg>browser=${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-07T10:30:58.030193" elapsed="0.896699"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-07T10:30:58.927295" elapsed="0.338094"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:30:58.029928" elapsed="1.235592"/>
+</kw>
+<kw name="Go to landing page" owner="BackOfficeApp">
+<kw name="Navigate To" owner="BackOfficeHome">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-10-07T10:30:59.266352" level="INFO">Opening url 'https://automationplayground.com/back-office/'</msg>
+<arg>${BACK_OFFICE_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-10-07T10:30:59.266247" elapsed="1.670975"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:30:59.266129" elapsed="1.671199"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:30:59.265885" elapsed="1.671480"/>
+</kw>
+<kw name="End Web Test" owner="CommonWeb" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2025-10-07T10:31:00.937799" elapsed="0.070836"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:00.937609" elapsed="0.071128"/>
+</kw>
+<doc>This is test 1</doc>
+<tag>1</tag>
+<status status="PASS" start="2025-10-07T10:30:58.029618" elapsed="2.979185"/>
+</test>
+<doc>This test suite is an exercise in Robot Framework.</doc>
+<status status="PASS" start="2025-10-07T10:30:57.963305" elapsed="3.045767"/>
+</suite>
+<status status="PASS" start="2025-10-07T10:30:57.962988" elapsed="3.046350"/>
+</suite>
+<suite id="s1-s2" name="EndToEnd" source="/Users/satulaukkanen/Documents/Kod/Robot Framework Practice/Robot Framework Udemy/Level 2/end-to-end/tests/EndToEnd">
+<suite id="s1-s2-s1" name="End to End" source="/Users/satulaukkanen/Documents/Kod/Robot Framework Practice/Robot Framework Udemy/Level 2/end-to-end/tests/EndToEnd/End_to_End.robot">
+<test id="s1-s2-s1-t1" name="Should be able to access both sites" line="14">
+<kw name="Begin Web Test" owner="CommonWeb" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-07T10:31:01.014304" level="INFO">Opening browser 'chrome' to base url 'None'.</msg>
+<arg>browser=${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-07T10:31:01.014189" elapsed="0.570165"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-07T10:31:01.584625" elapsed="0.346248"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:01.014072" elapsed="0.916990"/>
+</kw>
+<kw name="Go to landing page" owner="FrontOfficeApp">
+<kw name="Navigate To" owner="FrontOfficeHome">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-10-07T10:31:01.932174" level="INFO">Opening url 'https://automationplayground.com/front-office/'</msg>
+<arg>${FRONT_OFFICE_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-10-07T10:31:01.932038" elapsed="2.464200"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:01.931875" elapsed="2.464613"/>
+</kw>
+<kw name="Verify Page Loaded" owner="FrontOfficeHome">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${HOME_NAVIGATION_ELEMENT}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-07T10:31:04.397593" elapsed="0.015461"/>
+</kw>
+<doc>Note to self: Use Wait Until Page Contains Element when working with id, css, xpath</doc>
+<status status="PASS" start="2025-10-07T10:31:04.396825" elapsed="0.016343"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:01.931542" elapsed="2.481669"/>
+</kw>
+<kw name="Go to landing page" owner="BackOfficeApp">
+<kw name="Navigate To" owner="BackOfficeHome">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-10-07T10:31:04.413908" level="INFO">Opening url 'https://automationplayground.com/back-office/'</msg>
+<arg>${BACK_OFFICE_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-10-07T10:31:04.413803" elapsed="0.632320"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:04.413670" elapsed="0.632571"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:04.413448" elapsed="0.632834"/>
+</kw>
+<kw name="End Web Test" owner="CommonWeb" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2025-10-07T10:31:05.046770" elapsed="0.076088"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:05.046569" elapsed="0.076371"/>
+</kw>
+<doc>This is test 1</doc>
+<tag>1</tag>
+<status status="PASS" start="2025-10-07T10:31:01.013849" elapsed="4.109149"/>
+</test>
+<doc>This test suite is an exercise in Robot Framework.</doc>
+<status status="PASS" start="2025-10-07T10:31:01.010034" elapsed="4.113165"/>
+</suite>
+<status status="PASS" start="2025-10-07T10:31:01.009468" elapsed="4.113971"/>
+</suite>
+<suite id="s1-s3" name="FrontOffice" source="/Users/satulaukkanen/Documents/Kod/Robot Framework Practice/Robot Framework Udemy/Level 2/end-to-end/tests/FrontOffice">
+<suite id="s1-s3-s1" name="Front Office" source="/Users/satulaukkanen/Documents/Kod/Robot Framework Practice/Robot Framework Udemy/Level 2/end-to-end/tests/FrontOffice/Front_Office.robot">
+<test id="s1-s3-s1-t1" name="User Should Be Able To Access &quot;Team Section&quot;" line="13">
+<kw name="Begin Web Test" owner="CommonWeb" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-07T10:31:05.125841" level="INFO">Opening browser 'chrome' to base url 'None'.</msg>
+<arg>browser=${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-07T10:31:05.125756" elapsed="0.548872"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-07T10:31:05.674807" elapsed="0.336547"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:05.125642" elapsed="0.885858"/>
+</kw>
+<kw name="Go to landing page" owner="FrontOfficeApp">
+<kw name="Navigate To" owner="FrontOfficeHome">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-10-07T10:31:06.012376" level="INFO">Opening url 'https://automationplayground.com/front-office/'</msg>
+<arg>${FRONT_OFFICE_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-10-07T10:31:06.012262" elapsed="2.567069"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:06.012138" elapsed="2.567357"/>
+</kw>
+<kw name="Verify Page Loaded" owner="FrontOfficeHome">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${HOME_NAVIGATION_ELEMENT}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-07T10:31:08.580042" elapsed="0.007836"/>
+</kw>
+<doc>Note to self: Use Wait Until Page Contains Element when working with id, css, xpath</doc>
+<status status="PASS" start="2025-10-07T10:31:08.579738" elapsed="0.011006"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:06.011880" elapsed="2.578906"/>
+</kw>
+<kw name="Go to &quot;Team&quot; Page" owner="FrontOfficeApp">
+<kw name="Select &quot;Team&quot; Page" owner="FrontOfficeTopNav">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-07T10:31:08.591470" level="INFO">Clicking element 'css=#bs-example-navbar-collapse-1 &gt; ul &gt; li:nth-child(5) &gt; a'.</msg>
+<arg>${TOPNAV_TEAM_LINK}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-07T10:31:08.591318" elapsed="0.033164"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:08.591177" elapsed="0.033366"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:08.590967" elapsed="0.033603"/>
+</kw>
+<kw name="End Web Test" owner="CommonWeb" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2025-10-07T10:31:08.624862" elapsed="0.070698"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:08.624732" elapsed="0.070918"/>
+</kw>
+<doc>This is test 1</doc>
+<tag>1</tag>
+<status status="PASS" start="2025-10-07T10:31:05.125471" elapsed="3.570227"/>
+</test>
+<test id="s1-s3-s1-t2" name="&quot;Team Section&quot; Should Match Requirements" line="19">
+<kw name="Begin Web Test" owner="CommonWeb" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-07T10:31:08.696308" level="INFO">Opening browser 'chrome' to base url 'None'.</msg>
+<arg>browser=${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-07T10:31:08.696186" elapsed="0.531877"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-07T10:31:09.228236" elapsed="0.336549"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:08.696041" elapsed="0.868913"/>
+</kw>
+<kw name="Go to landing page" owner="FrontOfficeApp">
+<kw name="Navigate To" owner="FrontOfficeHome">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-10-07T10:31:09.565938" level="INFO">Opening url 'https://automationplayground.com/front-office/'</msg>
+<arg>${FRONT_OFFICE_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-10-07T10:31:09.565801" elapsed="2.423343"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:09.565651" elapsed="2.423705"/>
+</kw>
+<kw name="Verify Page Loaded" owner="FrontOfficeHome">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${HOME_NAVIGATION_ELEMENT}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-07T10:31:11.989992" elapsed="0.008172"/>
+</kw>
+<doc>Note to self: Use Wait Until Page Contains Element when working with id, css, xpath</doc>
+<status status="PASS" start="2025-10-07T10:31:11.989646" elapsed="0.008611"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:09.565369" elapsed="2.432929"/>
+</kw>
+<kw name="Go to &quot;Team&quot; Page" owner="FrontOfficeApp">
+<kw name="Select &quot;Team&quot; Page" owner="FrontOfficeTopNav">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-07T10:31:11.998990" level="INFO">Clicking element 'css=#bs-example-navbar-collapse-1 &gt; ul &gt; li:nth-child(5) &gt; a'.</msg>
+<arg>${TOPNAV_TEAM_LINK}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-07T10:31:11.998832" elapsed="0.029616"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:11.998695" elapsed="0.029836"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:11.998492" elapsed="0.030078"/>
+</kw>
+<kw name="Validate &quot;Team&quot; Page" owner="FrontOfficeApp">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-10-07T10:31:12.035476" level="INFO">Current page contains text 'Our Amazing Team'.</msg>
+<arg>${TEAM_LABEL}</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-10-07T10:31:12.028854" elapsed="0.006666"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:12.028711" elapsed="0.006852"/>
+</kw>
+<kw name="End Web Test" owner="CommonWeb" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2025-10-07T10:31:12.035815" elapsed="0.070610"/>
+</kw>
+<status status="PASS" start="2025-10-07T10:31:12.035704" elapsed="0.070807"/>
+</kw>
+<doc>This is test 2</doc>
+<tag>2</tag>
+<status status="PASS" start="2025-10-07T10:31:08.695830" elapsed="3.410734"/>
+</test>
+<doc>This test suite is an exercise in Robot Framework.</doc>
+<status status="PASS" start="2025-10-07T10:31:05.124113" elapsed="6.982615"/>
+</suite>
+<status status="PASS" start="2025-10-07T10:31:05.123561" elapsed="6.983378"/>
+</suite>
+<status status="PASS" start="2025-10-07T10:30:57.955505" elapsed="14.151569"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="3" fail="0" skip="0">1</stat>
+<stat pass="1" fail="0" skip="0">2</stat>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="4" fail="0" skip="0">Tests</stat>
+<stat name="BackOffice" id="s1-s1" pass="1" fail="0" skip="0">Tests.BackOffice</stat>
+<stat name="Back Office" id="s1-s1-s1" pass="1" fail="0" skip="0">Tests.BackOffice.Back Office</stat>
+<stat name="EndToEnd" id="s1-s2" pass="1" fail="0" skip="0">Tests.EndToEnd</stat>
+<stat name="End to End" id="s1-s2-s1" pass="1" fail="0" skip="0">Tests.EndToEnd.End to End</stat>
+<stat name="FrontOffice" id="s1-s3" pass="2" fail="0" skip="0">Tests.FrontOffice</stat>
+<stat name="Front Office" id="s1-s3-s1" pass="2" fail="0" skip="0">Tests.FrontOffice.Front Office</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
